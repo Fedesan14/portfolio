@@ -18,7 +18,9 @@ docker inspect --format='{{json .State.Health}}' fedesan-review
 
 El build usa Node 22 LTS; el runtime es la [imagen Nginx sin privilegios](https://github.com/nginx/docker-nginx-unprivileged), usuario 101 y puerto interno **8080**. Healthcheck GET `/` cada 30 segundos. No monta volúmenes ni contiene secretos. El portfolio no requiere base de datos. Para reproducibilidad binaria entre fechas, fijar los digests de las dos imágenes después de verificarlos en el registro; el lockfile npm ya está fijado.
 
-Docker no está disponible en el entorno de desarrollo utilizado. La construcción de imagen, `nginx -t`, usuario y healthcheck deben comprobarse antes de publicar. El servidor Node de preview permite verificar contenido, headers generados, gzip y códigos HTTP; no sustituye esta prueba del runtime.
+La etapa final del Dockerfile ejecuta `RUN nginx -t` como usuario 101, con el sitio y los headers ya copiados. Un error de configuración hace fallar la construcción de la imagen, antes de arrancar el contenedor. Las expresiones regulares de `location` que contienen llaves deben ir entre comillas; esto aplica al cuantificador `{8,}` del patrón de assets versionados. Ver la [documentación de expresiones regulares de Nginx](https://nginx.org/en/docs/http/server_names.html).
+
+Docker no está disponible en el entorno de desarrollo utilizado. La construcción de imagen, `nginx -t` dentro de ella, usuario y healthcheck deben comprobarse al reconstruir en Coolify. Se validó la configuración con Nginx portable 1.30.8 para Windows, adaptando solamente rutas de archivos y el puerto local, y se comprobaron 25 respuestas HTTP, incluyendo las rutas públicas, 404, caché y headers. Esto complementa el preview Node, sin sustituir la prueba de la imagen Linux.
 
 ## Coolify
 

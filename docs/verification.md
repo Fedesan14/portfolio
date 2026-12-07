@@ -47,10 +47,16 @@ El verificador del build fija presupuestos de 240 kB gzip para **todos** los chu
 
 Se revisaron visualmente capturas de home a 375 y 1440 px en claro y oscuro, además del catálogo móvil oscuro y la página completa de escritorio. Se verificaron composición, legibilidad, espaciado, header, tarjetas, estados y cortes de texto. Las capturas completas automáticas son `artifacts/home-{light,dark}-{375,1440}.png` y `artifacts/projects-{light,dark}-{375,1440}.png`; las vistas finales de portada son `artifacts/review-home-{light,dark}-{375,1440}.png`.
 
+## Corrección del arranque de Nginx
+
+El log de despliegue del 7 de diciembre de 2026 mostró que la imagen se construía pero Nginx abortaba con `unknown directive` en `nginx.conf:32`. El patrón de assets incluía `{8,}` sin comillas y el parser interpretaba la llave como parte de la configuración. Se encerró el patrón completo entre comillas y se agregó `RUN nginx -t` al Dockerfile después de copiar los archivos, como usuario 101, para detectar configuraciones inválidas durante la construcción.
+
+Se descargó Nginx portable **1.30.8 para Windows** del sitio oficial y se ejecutó una comparación con la configuración del commit desplegado y la corregida. Sólo se adaptaron las rutas absolutas al filesystem local y el puerto de escucha, limitado a localhost. La configuración anterior reprodujo el mismo `unknown directive`; la corregida pasó `nginx -t`. Con esta última arrancó el servidor y pasaron **25 comprobaciones HTTP**: las 18 rutas públicas, cinco rutas con 404 (incluidos blog vacío y archivo de headers privado), caché immutable de JS versionado, revalidación de archivos sin hash y CSP. El reporte local quedó en `artifacts/nginx-validation/report.json`.
+
 ## Límites y pendientes
 
-- **Docker no está instalado:** no se pudo construir la imagen ni ejecutar `nginx -t`, healthcheck o usuario del runtime. La configuración se entregó y revisó; debe validarse con Docker antes de publicar.
-- No se probaron DNS, TLS, caché del proxy, códigos HTTP del dominio real ni rollback de una instalación real. Los 404, headers y gzip comprobados corresponden al preview local; los del Nginx final requieren la prueba del contenedor.
+- **Docker no está instalado localmente:** no se pudo reconstruir la imagen Linux ni probar su usuario y healthcheck. La configuración se validó con Nginx portable, pero el nuevo paso `RUN nginx -t` debe ejecutarse al reconstruir la imagen en Coolify.
+- No se probaron DNS, TLS, caché del proxy, códigos HTTP del dominio real ni rollback de una instalación real. Los 404 y headers se verificaron en preview Node y en Nginx portable local; el runtime Linux y el proxy final requieren la prueba del contenedor.
 - No se conectó Umami real. Se verificaron la desactivación, la configuración y las señales de privacidad en tests; faltan pruebas de recepción y doble conteo contra el servicio que autorice el propietario.
 - La disponibilidad externa de LinkedIn, GitHub y Manada Solidaria no se certificó mediante estas pruebas. Se conservaron las URLs provistas; los demás proyectos no tienen enlaces inventados.
 - Falta revisión manual con lector de pantalla, zoom 200/400 % y otro motor de navegador. Los chequeos automáticos no equivalen a una certificación integral WCAG.
