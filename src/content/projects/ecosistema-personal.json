@@ -1,0 +1,16 @@
+{
+  "slug": "ecosistema-personal",
+  "title": { "es": "Ecosistema personal de aplicaciones", "en": "Personal application ecosystem" },
+  "summary": {
+    "es": "Una idea en exploración: distintas aplicaciones, una cuenta compartida.",
+    "en": "An idea under exploration: different applications, one shared account."
+  },
+  "status": "planned",
+  "category": "personal",
+  "roles": { "es": ["Exploración de arquitectura"], "en": ["Architecture exploration"] },
+  "technologies": ["Microservices", "Self-hosting"],
+  "featured": false,
+  "published": true,
+  "order": 6,
+  "art": "ecosystem"
+}

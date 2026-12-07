@@ -1,0 +1,19 @@
+{
+  "slug": "minilove",
+  "title": { "es": "MiniLove · una revelación compartida", "en": "MiniLove · a shared reveal" },
+  "summary": {
+    "es": "Predicciones de invitados y una revelación en vivo para compartir un momento especial.",
+    "en": "Guest predictions and a live reveal to share a special moment."
+  },
+  "status": "mvp",
+  "category": "personal",
+  "roles": {
+    "es": ["Desarrollo web", "Diseño de soluciones"],
+    "en": ["Web development", "Solution design"]
+  },
+  "technologies": ["Express", "React", "JavaScript"],
+  "featured": true,
+  "published": true,
+  "order": 3,
+  "art": "minilove"
+}

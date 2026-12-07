@@ -1,0 +1,20 @@
+{
+  "slug": "slotapp",
+  "title": { "es": "SlotApp · gestión de turnos", "en": "SlotApp · booking management" },
+  "summary": {
+    "es": "Turnos, reservas y cupos en un mismo lugar para pequeños emprendimientos.",
+    "en": "Appointments, bookings and capacity in one place for small businesses."
+  },
+  "status": "completed",
+  "category": "academic",
+  "year": 2025,
+  "roles": {
+    "es": ["Frontend y backend", "DevOps", "Diseño de soluciones"],
+    "en": ["Frontend & backend", "DevOps", "Solution design"]
+  },
+  "technologies": ["Spring Boot", "Java", "React", "TypeScript"],
+  "featured": true,
+  "published": true,
+  "order": 2,
+  "art": "slot"
+}

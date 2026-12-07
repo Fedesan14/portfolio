@@ -1,0 +1,11 @@
+node_modules
+.npm-cache
+dist
+.ssr
+package-lock.json
+playwright-report
+test-results
+artifacts
+src/content/generated.ts
+src/content/mdx.generated.ts
+public/assets/fonts

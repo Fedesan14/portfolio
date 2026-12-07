@@ -1,0 +1,30 @@
+{
+  "slug": "manada-solidaria",
+  "title": { "es": "Manada Solidaria", "en": "Manada Solidaria" },
+  "summary": {
+    "es": "Una comunidad conectada por el rescate y el bienestar animal.",
+    "en": "A community connected through animal rescue and welfare."
+  },
+  "status": "production",
+  "category": "academic",
+  "year": 2026,
+  "roles": {
+    "es": ["Frontend y backend", "DevOps", "Diseño de soluciones", "Seguridad"],
+    "en": ["Frontend & backend", "DevOps", "Solution design", "Security"]
+  },
+  "technologies": [
+    "React",
+    "TypeScript",
+    "Spring Boot",
+    "Java",
+    "MySQL",
+    "Docker",
+    "Coolify",
+    "Cloudflare R2"
+  ],
+  "featured": true,
+  "published": true,
+  "order": 1,
+  "art": "manada",
+  "links": [{ "kind": "website", "url": "https://manadasolidaria.com" }]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "infraestructura",
+  "title": { "es": "Infraestructura self-hosted", "en": "Self-hosted infrastructure" },
+  "summary": {
+    "es": "Un espacio propio para desplegar, operar y aprender con aplicaciones reales.",
+    "en": "My own space to deploy, operate and learn with real applications."
+  },
+  "status": "operational",
+  "category": "infrastructure",
+  "year": 2026,
+  "roles": {
+    "es": ["Administración", "Despliegue", "DevOps"],
+    "en": ["Administration", "Deployment", "DevOps"]
+  },
+  "technologies": ["Docker", "Coolify", "Traefik", "Cloudflare", "Cloudflare R2"],
+  "featured": false,
+  "published": true,
+  "order": 5,
+  "art": "infra"
+}

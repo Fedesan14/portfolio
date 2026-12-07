@@ -1,0 +1,18 @@
+{
+  "slug": "creditos-hipotecarios",
+  "title": { "es": "Simulador de créditos hipotecarios", "en": "Mortgage loan simulator" },
+  "summary": {
+    "es": "Una herramienta para consultar alternativas de crédito de bancos argentinos.",
+    "en": "A tool for exploring mortgage options from Argentine banks."
+  },
+  "status": "completed",
+  "category": "freelance",
+  "year": 2024,
+  "approximateYear": true,
+  "roles": { "es": ["Desarrollo integral"], "en": ["End-to-end development"] },
+  "technologies": ["Next.js", "React"],
+  "featured": false,
+  "published": true,
+  "order": 4,
+  "art": "mortgage"
+}
