@@ -69,7 +69,7 @@ test('blog discovery, article content and language identity', async ({ page }) =
 });
 
 for (const width of [375, 1440]) {
-  test(`article contents navigate to headings and support direct section links at ${width}px`, async ({
+  test(`article contents navigate to headings and follow scrolling at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -116,6 +116,31 @@ for (const width of [375, 1440]) {
       await expect(heading).toBeInViewport();
       const body = await page.locator('article').innerHTML();
       expect(body).toContain(`id="${id}"`);
+      const activeLink = contents.locator('a[aria-current="location"]');
+      await expect(activeLink).toHaveAttribute('href', `${path}#${id}`);
+
+      const laterId = locale === 'es' ? 'seguridad-y-monitoreo' : 'security-and-monitoring';
+      await page
+        .locator(`#${laterId} + p`)
+        .evaluate((element) => element.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      await expect(activeLink).toHaveAttribute('href', `${path}#${laterId}`);
+
+      const earlierId = locale === 'es' ? 'mi-arquitectura-actual' : 'my-current-architecture';
+      await page
+        .locator(`#${earlierId} + p`)
+        .evaluate((element) => element.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      await expect(activeLink).toHaveAttribute('href', `${path}#${earlierId}`);
+      await expect(contents.locator(`a[href="${path}#${id}"]`)).not.toHaveAttribute('aria-current');
+      await expect(page).toHaveURL(`${path}#${id}`);
+
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+      );
+      const lastHeadingId = await headings.last().getAttribute('id');
+      await expect(activeLink).toHaveAttribute('href', `${path}#${lastHeadingId}`);
+
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await expect(activeLink).toHaveCount(0);
     }
   });
 }

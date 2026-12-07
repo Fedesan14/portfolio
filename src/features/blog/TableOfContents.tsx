@@ -1,9 +1,10 @@
 import { useId, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
 import styled from 'styled-components';
 import type { ArticleHeading } from './types';
+import { useActiveHeading } from './useActiveHeading';
 
 const Sidebar = styled.aside`
   min-width: 0;
@@ -76,7 +77,9 @@ const List = styled.ol<{ $expanded: boolean }>`
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  a:hover,
+  a:hover {
+    color: var(--text);
+  }
   a[aria-current] {
     color: var(--accent-text);
     border-left-color: var(--accent-text);
@@ -93,7 +96,7 @@ const List = styled.ol<{ $expanded: boolean }>`
 
 export function TableOfContents({ headings }: { headings: ArticleHeading[] }) {
   const { t } = useTranslation();
-  const { hash } = useLocation();
+  const activeId = useActiveHeading(headings);
   const listId = useId();
   const [expanded, setExpanded] = useState(false);
   if (!headings.length) return null;
@@ -117,7 +120,7 @@ export function TableOfContents({ headings }: { headings: ArticleHeading[] }) {
             <li key={heading.id} style={{ paddingInlineStart: `${(heading.depth - 2) * 0.75}rem` }}>
               <Link
                 to={`#${heading.id}`}
-                aria-current={hash === `#${heading.id}` ? 'location' : undefined}
+                aria-current={activeId === heading.id ? 'location' : undefined}
                 onClick={() => setExpanded(false)}
               >
                 {heading.text}
