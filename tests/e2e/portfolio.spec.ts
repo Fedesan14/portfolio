@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { hasCV } from '../../src/content/generated';
+import { articles, hasCV } from '../../src/content/generated';
+
+const article = articles[0]!;
 test('project discovery, filters, deep links and language identity', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -44,6 +46,80 @@ test('theme starts from the system, persists and language remembers the home pre
   await page.goto('/');
   await expect(page).toHaveURL('/en');
 });
+
+test('blog discovery, article content and language identity', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Artículos', exact: true }).click();
+  await expect(page).toHaveURL('/blog');
+  await expect(page.getByText(article.summary.es, { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: article.title.es, exact: true }).click();
+  await expect(page).toHaveURL(`/blog/${article.slug}`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(article.title.es);
+  await expect(page.getByRole('heading', { name: 'Mi arquitectura actual' })).toBeVisible();
+  await page.getByRole('link', { name: 'Cambiar a inglés' }).click();
+  await expect(page).toHaveURL(`/en/blog/${article.slug}`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(article.title.en);
+  await expect(page.getByRole('heading', { name: 'My current architecture' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'What I learned along the way' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+for (const width of [375, 1440]) {
+  test(`article contents navigate to headings and support direct section links at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const locale of ['es', 'en'] as const) {
+      const path = `${locale === 'en' ? '/en' : ''}/blog/${article.slug}`;
+      const label = locale === 'es' ? 'Índice del artículo' : 'On this page';
+      const title = locale === 'es' ? 'Migración a Linux' : 'Migrating to Linux';
+      const id = locale === 'es' ? 'migracion-a-linux' : 'migrating-to-linux';
+      await page.goto(path);
+      const contents = page.getByRole('navigation', { name: label });
+      const toggle = contents.getByRole('button', { name: label });
+      if (width < 1024) {
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      } else {
+        const contentBox = await page.locator('article').boundingBox();
+        const contentsBox = await contents.boundingBox();
+        expect(contentsBox!.x).toBeGreaterThan(contentBox!.x + contentBox!.width);
+      }
+      const headings = page.locator('article h2, article h3, article h4, article h5, article h6');
+      await expect(contents.getByRole('link')).toHaveCount(await headings.count());
+      await page.screenshot({ path: `artifacts/article-toc-${locale}-${width}.png` });
+
+      await contents.getByRole('link', { name: title, exact: true }).click();
+      await expect(page).toHaveURL(`${path}#${id}`);
+      const heading = page.getByRole('heading', { name: title, exact: true });
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+      const headingBox = await heading.boundingBox();
+      const headerBox = await page.locator('header').boundingBox();
+      expect(headingBox!.y).toBeGreaterThan(headerBox!.y + headerBox!.height);
+      if (width < 1024) await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      else {
+        await expect(contents).toBeInViewport();
+        await expect(contents.getByRole('link', { name: title, exact: true })).toHaveAttribute(
+          'aria-current',
+          'location',
+        );
+      }
+
+      await page.reload();
+      await expect(heading).toBeInViewport();
+      const body = await page.locator('article').innerHTML();
+      expect(body).toContain(`id="${id}"`);
+    }
+  });
+}
+
 test('keyboard, mobile menu, Escape, anchor navigation and focus', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
@@ -84,14 +160,20 @@ test('all prerendered pages contain content and all internal links resolve', asy
   }
   for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(sitemap).not.toContain('/blog');
+  for (const route of routes) expect(sitemap).toContain(`<loc>https://fedesan.com${route}</loc>`);
   expect(sitemap).not.toContain('/404');
 });
-test('unknown routes and the unpublished blog return real HTTP 404s in each language', async ({
+test('unknown routes and articles return real HTTP 404s in each language', async ({
   page,
   request,
 }) => {
-  for (const path of ['/no-existe', '/en/not-here', '/blog', '/en/blog', '/proyectos/unknown']) {
+  for (const path of [
+    '/no-existe',
+    '/en/not-here',
+    '/blog/unknown',
+    '/en/blog/unknown',
+    '/proyectos/unknown',
+  ]) {
     expect((await request.get(path)).status()).toBe(404);
   }
   const response = await page.goto('/en/not-here');
@@ -120,7 +202,13 @@ for (const mode of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
     for (const width of [320, 375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: width < 768 ? 850 : 1000 });
-      for (const path of ['/', '/proyectos', '/en/projects/ecosistema-personal']) {
+      for (const path of [
+        '/',
+        '/proyectos',
+        '/en/projects/ecosistema-personal',
+        '/blog',
+        `/en/blog/${article.slug}`,
+      ]) {
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);
         expect(
@@ -139,7 +227,13 @@ for (const mode of ['light', 'dark'] as const) {
   });
   test(`WCAG A/AA automated checks in ${mode} theme`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' });
-    for (const path of ['/', '/proyectos', '/en/projects/manada-solidaria']) {
+    for (const path of [
+      '/',
+      '/proyectos',
+      '/en/projects/manada-solidaria',
+      '/blog',
+      `/en/blog/${article.slug}`,
+    ]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       const result = await new AxeBuilder({ page })

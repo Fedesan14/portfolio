@@ -1,0 +1,110 @@
+I did not start this journey with a plan to build an infrastructure platform. We needed to solve a specific problem while developing [SlotApp](/en/projects/slotapp), a university project: making services accessible over the Internet so the team could work with shared environments.
+
+The first steps involved an Nginx configuration, free DuckDNS subdomains and manual deployments. Over time, that need led me to explore containers, automation, continuous integration and deployment, networking and server administration.
+
+Today I manage my own infrastructure for several personal and academic projects. It still has limitations and improvements ahead, but it has become a place to learn what happens to an application beyond its code.
+
+## From DuckDNS to a custom domain
+
+During SlotApp's development, free DuckDNS subdomains were enough for our needs. The main goal was to make services accessible over the Internet and support the team's work.
+
+[Manada Solidaria](/en/projects/manada-solidaria) brought a different need. We were developing a platform for real users, so we also had to consider the image and trust the product conveyed.
+
+From a technical perspective, `manadasolidaria.duckdns.org` and `www.manadasolidaria.com` could serve the same purpose. From a user's perspective, they could feel different. That is why we decided to buy our own domain.
+
+This decision also gave me a chance to deepen my understanding of DNS, A and CNAME records, subdomains and TLS certificates.
+
+I learned that infrastructure serves more than a technical purpose: it can also influence the user experience and the trust people place in a platform.
+
+## My current architecture
+
+My infrastructure still runs on a conventional computer, without hardware specifically designed for servers. The machine has:
+
+- An Intel Core i7 processor.
+- 32 GB of RAM.
+- 1 TB of storage.
+- Windows as its operating system.
+- WSL2 as its Linux runtime environment.
+
+On this foundation, I use Docker to run services in isolation, Coolify to manage and automate deployments, and Traefik as a reverse proxy to handle incoming traffic.
+
+This combination lets me host multiple applications, backend services, databases, and development and production environments on a single server.
+
+Each project can have its own environment variables, configuration, domains and resources, while infrastructure management stays centralized.
+
+What started as a server for a single university project became a platform where I can deploy and manage different personal and academic projects.
+
+## The real cost of self-hosting
+
+One of my motivations for exploring self-hosting was financial. Over time, I learned that hosting our own applications does not mean doing so for free.
+
+We can avoid monthly fees for some hosting services, but other costs remain:
+
+- Purchasing and maintaining hardware.
+- Electricity consumption.
+- Internet connectivity.
+- Buying and renewing domains.
+- Time spent configuring and managing infrastructure.
+- Resolving incidents and technical problems.
+
+Time deserves particular attention. With a managed platform, the provider takes on some of these responsibilities. With our own infrastructure, we have to take them on ourselves.
+
+For me, that time is also a learning opportunity. Many of the problems I encountered helped me gain knowledge I would probably not have developed if I had delegated all infrastructure management.
+
+That does not mean self-hosting is always the cheapest or most suitable option. Its viability depends on the project's needs, the resources available and the responsibilities we are willing to take on.
+
+## The challenges of managing my own infrastructure
+
+Self-hosting exposed me to problems that often stay out of sight when using managed services. One of the clearest examples was power outages.
+
+During development, there were times when a power cut took services offline. This affected application availability and prevented other team members from continuing their work in the shared environments.
+
+Something so ordinary could interrupt a project's development. It helped me understand the importance of availability, fault tolerance and operational continuity.
+
+There are still areas I need to improve: stronger security policies, automated backups, service monitoring and incident recovery procedures.
+
+Having applications running does not mean the infrastructure is ready for every situation. Security, data integrity and availability need to be actively designed and maintained.
+
+## The future of my infrastructure
+
+One of the things I enjoy most about this project is that there is no point at which I can call it finished. New needs appear, there are technologies to explore, and I can revisit earlier decisions.
+
+These are some of the improvements I would like to make.
+
+### Migrating to Linux
+
+I currently use Windows with WSL2. I intend to migrate to Linux installed directly on the server, removing a layer of complexity and using an environment more focused on service administration.
+
+### Automated backups
+
+I want to implement periodic backups of databases, files and configuration, alongside procedures for verifying that they can be restored.
+
+The goal is to recover services after data loss, as well as keeping a copy of the data.
+
+### Security and monitoring
+
+I would like to add resource and service availability monitoring, incident alerts, and security policies that reduce the infrastructure's exposure.
+
+### Power resilience
+
+I want to evaluate an uninterruptible power supply (UPS) that could keep services running temporarily during outages or allow a controlled server shutdown.
+
+### Personal storage
+
+I am also interested in expanding the infrastructure with services for storing and managing documents, photographs and other personal files.
+
+Building my own alternative to some cloud services is another challenge I would like to explore.
+
+## What I learned along the way
+
+When I started, my goal was not to build my own infrastructure or learn server administration. I needed to solve a problem in a university project with the resources we had available.
+
+What began with Nginx, a few DuckDNS subdomains and manual deployments led me to explore tools and processes I had not known before. Each problem I solved raised new questions, and each tool opened up other possibilities.
+
+I probably could have reached a similar result by using a managed hosting platform from the start. Taking this path helped me understand many of the processes behind those platforms that we do not always get to see as developers.
+
+I do not consider self-hosting a universal solution or a replacement for cloud services. Both approaches have advantages, limitations and contexts where they are more appropriate.
+
+In my experience, managing [my own infrastructure](/en/projects/infraestructura) has been an opportunity to better understand how my applications are deployed and operated. It still has limitations, decisions to revisit and plenty of improvements ahead. That is part of what keeps me interested.
+
+What began as a necessity became a way to keep learning.

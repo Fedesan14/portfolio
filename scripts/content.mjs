@@ -58,7 +58,7 @@ const modules = [
 );
 await writeFile(
   resolve(root, 'src/content/mdx.generated.ts'),
-  `// Generated from published local content only.\nimport type { ComponentType } from 'react';\nexport const mdxLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {\n${modules.join('\n')}\n};\n`,
+  `// Generated from published local content only.\nimport type { MDXModule } from '../features/blog/types';\nexport const mdxLoaders: Record<string, () => Promise<MDXModule>> = {\n${modules.join('\n')}\n};\n`,
 );
 let hasCV = false;
 try {

@@ -5,6 +5,7 @@ export const professional = {
   startedAt: '2022-04-01',
   linkedin: 'https://www.linkedin.com/in/federico-sanchez-a48669b9/',
   github: 'https://github.com/Fedesan14',
+  gmail: 'fede14.sanchez@gmail.com',
   engineeringStartedAt: '2019-01-01',
   expectedGraduation: '2027-07-01',
 };
@@ -129,8 +130,8 @@ export const capabilities: { title: Localized<string>; text: Localized<string>; 
     {
       title: { es: 'Web y datos', en: 'Web & data' },
       text: {
-        es: 'Experiencia en interfaces web y PWA con JavaScript y TypeScript. Python fue una experiencia académica breve; no desarrollo móvil nativo.',
-        en: 'Experience with web interfaces and PWAs using JavaScript and TypeScript. My Python experience was brief and academic; I do not develop native mobile apps.',
+        es: 'Experiencia en interfaces web y PWA con JavaScript y TypeScript.',
+        en: 'Experience with web interfaces and PWAs using JavaScript and TypeScript.',
       },
       tags: [
         'React',

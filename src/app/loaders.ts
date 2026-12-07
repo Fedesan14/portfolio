@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { resolveRoute, type Locale, type PageKind } from '../lib/routing';
 import { mdxLoaders } from '../content/mdx.generated';
+import type { MDXModule } from '../features/blog/types';
 export type PageProps = { locale: Locale; slug?: string };
 type PageModule = { default: ComponentType<PageProps> };
 const pages: Record<PageKind, () => Promise<PageModule>> = {
@@ -13,14 +14,20 @@ const pages: Record<PageKind, () => Promise<PageModule>> = {
   notFound: () => import('../pages/NotFound'),
 };
 const pageCache = new Map<PageKind, ComponentType<PageProps>>();
-const contentCache = new Map<string, ComponentType>();
+const contentCache = new Map<string, MDXModule>();
 const pending = new Map<string, Promise<void>>();
 const keyFor = (folder: string, slug: string, locale: Locale) =>
   `../content/${folder}/${slug}.${locale}.mdx`;
+function getContent(folder: string, slug: string, locale: Locale) {
+  const content = contentCache.get(keyFor(folder, slug, locale));
+  if (!content) throw new Error(`Content was not preloaded: ${slug}.${locale}`);
+  return content;
+}
 export function getMDX(folder: string, slug: string, locale: Locale) {
-  const component = contentCache.get(keyFor(folder, slug, locale));
-  if (!component) throw new Error(`Content was not preloaded: ${slug}.${locale}`);
-  return component;
+  return getContent(folder, slug, locale).default;
+}
+export function getArticleHeadings(slug: string, locale: Locale) {
+  return getContent('blog', slug, locale).headings ?? [];
 }
 export function preloadRoute(pathname: string): Promise<void> {
   const route = resolveRoute(pathname);
@@ -38,7 +45,7 @@ export function preloadRoute(pathname: string): Promise<void> {
         );
         const loader = mdxLoaders[mdxKey];
         if (!loader) throw new Error(`Missing local MDX: ${mdxKey}`);
-        tasks.push(loader().then((module) => contentCache.set(mdxKey, module.default)));
+        tasks.push(loader().then((module) => contentCache.set(mdxKey, module)));
       }
       await Promise.all(tasks);
     };

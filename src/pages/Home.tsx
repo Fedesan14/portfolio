@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Users,
   FileDown,
+  Mail,
 } from 'lucide-react';
 import {
   Actions,
@@ -537,13 +538,11 @@ export default function Home({ locale }: PageProps) {
           <Intro>{t('contactBody')}</Intro>
           <Actions className="actions">
             <ExternalButton
-              href={professional.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('linkedin-click')}
+              href={`mailto:${professional.gmail}`}
+              onClick={() => trackEvent('gmail-click')}
             >
-              <Linkedin size={18} aria-hidden="true" />
-              {t('linkedin')}
+              <Mail size={18} aria-hidden="true" />
+              {t('gmail')}
             </ExternalButton>
             <ExternalButton
               href={professional.github}
@@ -554,6 +553,15 @@ export default function Home({ locale }: PageProps) {
             >
               <Github size={18} aria-hidden="true" />
               {t('github')}
+            </ExternalButton>
+            <ExternalButton
+              href={professional.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('linkedin-click')}
+            >
+              <Linkedin size={18} aria-hidden="true" />
+              {t('linkedin')}
             </ExternalButton>
           </Actions>
           {hasCV && (

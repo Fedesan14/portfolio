@@ -1,0 +1,110 @@
+No empecé este recorrido con la idea de construir una plataforma de infraestructura. Necesitábamos resolver algo concreto durante el desarrollo de [SlotApp](/proyectos/slotapp), un proyecto universitario: tener servicios accesibles desde Internet para que el equipo pudiera trabajar con ambientes compartidos.
+
+Los primeros pasos fueron una configuración de Nginx, subdominios gratuitos de DuckDNS y despliegues manuales. Con el tiempo, esa necesidad me llevó a explorar contenedores, automatización, integración y despliegue continuo, redes y administración de servidores.
+
+Hoy administro una infraestructura propia para distintos proyectos personales y académicos. Sigue teniendo limitaciones y mejoras pendientes, pero se convirtió en un espacio para aprender qué sucede con una aplicación más allá del código.
+
+## De DuckDNS a un dominio propio
+
+Durante el desarrollo de SlotApp, los subdominios gratuitos de DuckDNS eran suficientes para nuestras necesidades. El objetivo principal era disponer de servicios accesibles desde Internet y facilitar el trabajo del equipo.
+
+Con [Manada Solidaria](/proyectos/manada-solidaria) surgió una necesidad diferente. Estábamos desarrollando una plataforma destinada a usuarios reales, por lo que también debíamos considerar la imagen y la confianza que transmitía el producto.
+
+Desde una perspectiva técnica, utilizar `manadasolidaria.duckdns.org` o `www.manadasolidaria.com` podía cumplir la misma función. Desde la perspectiva del usuario, la percepción podía ser diferente. Por eso decidimos adquirir un dominio propio.
+
+Esta decisión también me permitió profundizar mis conocimientos sobre DNS, registros A y CNAME, subdominios y certificados TLS.
+
+Comprendí que la infraestructura, además de cumplir una función técnica, puede influir en la experiencia del usuario y en la confianza que deposita en la plataforma.
+
+## Mi arquitectura actual
+
+Mi infraestructura continúa funcionando sobre una computadora convencional, sin hardware específicamente diseñado para servidores. El equipo cuenta con:
+
+- Procesador Intel Core i7.
+- 32 GB de memoria RAM.
+- 1 TB de almacenamiento.
+- Windows como sistema operativo.
+- WSL2 como entorno de ejecución Linux.
+
+Sobre esta base utilizo Docker para ejecutar los servicios de manera aislada, Coolify para administrar y automatizar los despliegues, y Traefik como proxy inverso para gestionar el tráfico entrante.
+
+Esta combinación me permite alojar múltiples aplicaciones, servicios backend, bases de datos y ambientes de desarrollo y producción dentro de un mismo servidor.
+
+Cada proyecto puede contar con sus propias variables de entorno, configuraciones, dominios y recursos, mientras que la administración de la infraestructura está centralizada.
+
+Lo que inicialmente era un servidor destinado a resolver las necesidades de un único proyecto universitario terminó convirtiéndose en una plataforma sobre la cual puedo desplegar y administrar diferentes proyectos personales y académicos.
+
+## El verdadero costo del self-hosting
+
+Una de las motivaciones que me llevaron a explorar el self-hosting fue la económica. Con el tiempo comprendí que alojar nuestras propias aplicaciones no significa hacerlo de manera gratuita.
+
+Podemos evitar el pago mensual de determinados servicios de alojamiento, pero hay otros costos que considerar:
+
+- Adquisición y mantenimiento del hardware.
+- Consumo eléctrico.
+- Conectividad a Internet.
+- Adquisición y renovación de dominios.
+- Tiempo dedicado a configurar y administrar la infraestructura.
+- Resolución de incidentes y problemas técnicos.
+
+El tiempo merece una atención especial. Cuando utilizamos una plataforma administrada, parte de estas responsabilidades recaen sobre el proveedor. En una infraestructura propia, debemos asumirlas nosotros.
+
+En mi caso, el tiempo invertido también representa una oportunidad de aprendizaje. Muchos de los problemas que encontré me permitieron adquirir conocimientos que difícilmente habría desarrollado si hubiera delegado completamente la administración.
+
+Eso no significa que el self-hosting sea siempre la alternativa más económica o conveniente. Su viabilidad depende de las necesidades del proyecto, los recursos disponibles y las responsabilidades que estemos dispuestos a asumir.
+
+## Los desafíos de administrar mi propia infraestructura
+
+El self-hosting me enfrentó a problemas que normalmente permanecen ocultos cuando utilizamos servicios administrados. Uno de los ejemplos más claros fueron los cortes de suministro eléctrico.
+
+Durante el desarrollo hubo ocasiones en las que un corte de luz dejó los servicios fuera de línea. No solo afectaba la disponibilidad de las aplicaciones: también impedía que otros integrantes del equipo continuaran trabajando con los ambientes compartidos.
+
+Una situación tan cotidiana podía interrumpir el desarrollo de un proyecto. Esto me ayudó a entender la importancia de la disponibilidad, la tolerancia a fallos y la continuidad operativa.
+
+Todavía hay aspectos que necesito mejorar: políticas de seguridad más robustas, automatización de copias de seguridad, monitoreo de los servicios y mecanismos de recuperación ante incidentes.
+
+Contar con aplicaciones funcionando no significa tener una infraestructura preparada para cualquier eventualidad. La seguridad, la integridad de los datos y la disponibilidad deben diseñarse y mantenerse activamente.
+
+## El futuro de mi infraestructura
+
+Una de las cosas que más disfruto de este proyecto es que no hay un punto en el que pueda considerarlo terminado. Aparecen nuevas necesidades, tecnologías por explorar y decisiones que puedo revisar.
+
+Estas son algunas de las mejoras que me gustaría implementar.
+
+### Migración a Linux
+
+Actualmente utilizo Windows junto con WSL2. Mi intención es migrar a Linux instalado directamente sobre el servidor, eliminando una capa de complejidad y utilizando un entorno más orientado a la administración de servicios.
+
+### Automatización de backups
+
+Quiero implementar copias de seguridad periódicas de las bases de datos, archivos y configuraciones, junto con procedimientos para verificar su restauración.
+
+El objetivo no es solamente disponer de una copia de los datos, sino poder recuperar los servicios ante una pérdida de información.
+
+### Seguridad y monitoreo
+
+Me gustaría incorporar monitoreo de recursos, disponibilidad de servicios y alertas ante incidentes, junto con políticas de seguridad que reduzcan la superficie de exposición de la infraestructura.
+
+### Independencia energética
+
+Quiero evaluar un sistema de alimentación ininterrumpida (UPS) que permita mantener temporalmente los servicios durante cortes eléctricos o realizar un apagado controlado del servidor.
+
+### Almacenamiento personal
+
+También me interesa ampliar el alcance de la infraestructura con servicios de almacenamiento y administración de documentos, fotografías y otros archivos personales.
+
+Construir mi propia alternativa a determinados servicios en la nube es otro de los desafíos que me gustaría explorar.
+
+## Lo que me dejó este recorrido
+
+Cuando comencé, mi objetivo no era construir una infraestructura propia ni aprender administración de servidores. Necesitaba resolver un problema de un proyecto universitario con los recursos que teníamos a nuestro alcance.
+
+Lo que empezó con Nginx, algunos subdominios de DuckDNS y despliegues manuales me llevó a explorar herramientas y procesos que antes no conocía. Cada problema resuelto daba lugar a nuevas preguntas, y cada herramienta abría otras posibilidades.
+
+Probablemente podría haber llegado a un resultado similar utilizando una plataforma de alojamiento administrada desde el principio. El camino recorrido me permitió comprender muchos de los procesos que ocurren detrás de esas plataformas y que, como desarrolladores, no siempre tenemos la oportunidad de conocer.
+
+No considero que el self-hosting sea una solución universal ni que deba reemplazar a los servicios en la nube. Ambas alternativas tienen ventajas, limitaciones y contextos en los que resultan más apropiadas.
+
+Desde mi experiencia, administrar [mi propia infraestructura](/proyectos/infraestructura) fue una oportunidad para entender mejor cómo se despliegan y operan mis aplicaciones. Sigue teniendo limitaciones, decisiones por revisar y muchas mejoras pendientes. Eso es parte de lo que mantiene mi interés.
+
+Lo que comenzó como una necesidad terminó convirtiéndose en una forma de seguir aprendiendo.

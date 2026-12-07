@@ -215,7 +215,21 @@ export const projects: ProjectMeta[] = [
     "art": "ecosystem"
   }
 ];
-export const articles: ArticleMeta[] = [];
+export const articles: ArticleMeta[] = [
+  {
+    "slug": "infraestructura-self-hosted",
+    "title": {
+      "es": "Infraestructura self-hosted",
+      "en": "Self-hosted infrastructure"
+    },
+    "summary": {
+      "es": "Un vistazo a mi infraestructura personal, con aplicaciones y servicios desplegados en un entorno propio.",
+      "en": "A look at my personal infrastructure, with applications and services deployed in my own environment."
+    },
+    "published": true,
+    "date": "2026-12-07"
+  }
+];
 export const hasCV = true;
 export const buildDate = '2026-12-07';
 export const employerLabel = {"es":"Santander Tecnología","en":"Santander Tecnología"};

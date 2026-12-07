@@ -1,10 +1,11 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
+import { remarkArticleHeadings } from './scripts/remark-article-headings';
 
 export default defineConfig({
   plugins: [
-    { enforce: 'pre', ...mdx() },
+    { enforce: 'pre', ...mdx({ remarkPlugins: [remarkArticleHeadings] }) },
     react({
       babel: {
         plugins: [['babel-plugin-styled-components', { ssr: true, displayName: true, pure: true }]],

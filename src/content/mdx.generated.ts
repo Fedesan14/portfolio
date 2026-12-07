@@ -1,6 +1,6 @@
 // Generated from published local content only.
-import type { ComponentType } from 'react';
-export const mdxLoaders: Record<string, () => Promise<{ default: ComponentType }>> = {
+import type { MDXModule } from '../features/blog/types';
+export const mdxLoaders: Record<string, () => Promise<MDXModule>> = {
   '../content/projects/manada-solidaria.es.mdx': () => import('./projects/manada-solidaria.es.mdx'),
   '../content/projects/manada-solidaria.en.mdx': () => import('./projects/manada-solidaria.en.mdx'),
   '../content/projects/slotapp.es.mdx': () => import('./projects/slotapp.es.mdx'),
@@ -13,4 +13,6 @@ export const mdxLoaders: Record<string, () => Promise<{ default: ComponentType }
   '../content/projects/infraestructura.en.mdx': () => import('./projects/infraestructura.en.mdx'),
   '../content/projects/ecosistema-personal.es.mdx': () => import('./projects/ecosistema-personal.es.mdx'),
   '../content/projects/ecosistema-personal.en.mdx': () => import('./projects/ecosistema-personal.en.mdx'),
+  '../content/blog/infraestructura-self-hosted.es.mdx': () => import('./blog/infraestructura-self-hosted.es.mdx'),
+  '../content/blog/infraestructura-self-hosted.en.mdx': () => import('./blog/infraestructura-self-hosted.en.mdx'),
 };

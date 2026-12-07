@@ -1,6 +1,6 @@
 # fedesan.
 
-Portfolio de Federico Sanchez: React + TypeScript estricto + Vite, español argentino e inglés, seis proyectos y HTML estático por ruta. Dominio canónico: `https://fedesan.com`.
+Portfolio de Federico Sanchez: React + TypeScript estricto + Vite, español argentino e inglés, seis proyectos, blog y HTML estático por ruta. Dominio canónico: `https://fedesan.com`.
 
 ## Ejecutar
 
@@ -49,7 +49,7 @@ El primer comando guarda capturas de portada en `artifacts/` y regenera `public/
 src/app/         providers, carga de páginas y efectos de navegación
 src/components/  UI, tipografía y composiciones SVG originales
 src/layouts/     header, menú accesible y footer
-src/pages/       home, catálogo, detalle, blog preparado, privacidad y 404
+src/pages/       home, catálogo, detalle, blog, privacidad y 404
 src/features/    trayectoria, proyectos, tema y analíticas
 src/content/     perfil profesional, metadatos y MDX ES/EN
 src/i18n/        textos de interfaz y traducciones de términos
@@ -78,6 +78,10 @@ Copiar un JSON existente y ajustar slug, títulos, resúmenes, categoría, estad
 Para una imagen real, guardar un WebP/AVIF optimizado en `public/assets/`, completar `images: [{ "src": "/assets/imagen.webp", "alt": { "es": "Descripción útil", "en": "Useful description" } }]` y preservar una proporción 5:3. Las imágenes de tarjetas usan lazy loading; la imagen principal de detalle tiene carga inmediata. Si no hay imágenes, el sitio usa composiciones SVG propias y accesibles como decoración, sin simular capturas de aplicaciones.
 
 El blog se activa automáticamente cuando existe al menos un artículo publicado. Crear `src/content/blog/slug.json` con `slug`, `title`, `summary` (ambos bilingües), `date` (`YYYY-MM-DD`) y `published`, más los dos MDX. Mientras esté vacío, la navegación y el sitemap lo omiten, y `/blog` y `/en/blog` responden 404.
+
+El primer artículo, «Infraestructura self-hosted», está en `/blog/infraestructura-self-hosted` y `/en/blog/infraestructura-self-hosted`. Su contenido recorre el origen en SlotApp, el dominio propio para Manada Solidaria, la arquitectura actual, los costos y desafíos del self-hosting y las mejoras pendientes.
+
+Los títulos Markdown de nivel 2 a 6 generan automáticamente el índice y las anclas de cada artículo durante la compilación. El índice queda fijo a la derecha en escritorio y se puede desplegar sobre el texto en pantallas pequeñas. Los enlaces a secciones funcionan también al abrir o recargar una URL con su ancla.
 
 Para el CV, reemplazar `public/cv/Federico-Sanchez-CV.pdf` por el PDF autorizado y reconstruir. Si se elimina, el CTA desaparece en ambos idiomas. El archivo incorporado provino del PDF existente con ese nombre en Descargas. La interfaz inglesa indica que está en español. Revisar sus datos personales y vigencia antes de publicar; no fue reescrito ni generado.
 

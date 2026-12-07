@@ -30,7 +30,7 @@ export function Analytics() {
 }
 // eslint-disable-next-line react-refresh/only-export-components
 export function trackEvent(
-  event: 'linkedin-click' | 'github-click' | 'cv-download' | 'project-open',
+  event: 'linkedin-click' | 'github-click' | 'cv-download' | 'project-open' | 'gmail-click',
   slug?: string,
 ) {
   if (analytics && !privacyOptOut(navigator))

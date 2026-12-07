@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { projectSchema, articleSchema } from '../src/content/schema';
-import { projects } from '../src/content/generated';
+import { projects, articles } from '../src/content/generated';
 import { es, en } from '../src/i18n/copy';
 import { yearsSince } from '../src/lib/dates';
 const translations = import.meta.glob('../src/content/projects/*.mdx');
+const articleTranslations = import.meta.glob('../src/content/blog/*.mdx');
 describe('publication content', () => {
   it('has six validated projects and local translations', () => {
     expect(projects).toHaveLength(6);
@@ -15,6 +16,18 @@ describe('publication content', () => {
         );
     }
     expect(new Set(projects.map((project) => project.slug)).size).toBe(6);
+  });
+  it('has validated published articles with local translations', () => {
+    expect(articles.length).toBeGreaterThan(0);
+    for (const article of articles) {
+      expect(articleSchema.safeParse(article).success).toBe(true);
+      expect(article.published).toBe(true);
+      for (const locale of ['es', 'en'])
+        expect(articleTranslations).toHaveProperty(
+          `../src/content/blog/${article.slug}.${locale}.mdx`,
+        );
+    }
+    expect(new Set(articles.map((article) => article.slug)).size).toBe(articles.length);
   });
   it('rejects unsafe links, invalid slugs, incomplete translations and unknown metadata', () => {
     const project = projects[0]!;

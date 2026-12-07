@@ -82,6 +82,14 @@ export const Prose = styled.article`
   h2:first-child {
     margin-top: 0;
   }
+  h3 {
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-weight: 450;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
   p {
     font-size: 1rem;
     color: var(--muted);
@@ -94,6 +102,7 @@ export const Prose = styled.article`
   ol {
     padding-left: 1.5rem;
     color: var(--muted);
+    margin-block: 1.25rem;
   }
   img {
     border-radius: 5px;

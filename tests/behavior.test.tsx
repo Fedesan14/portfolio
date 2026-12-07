@@ -6,7 +6,7 @@ import { ThemeProvider } from 'styled-components';
 import { I18nextProvider } from 'react-i18next';
 import { theme } from '../src/styles/theme';
 import { createI18n } from '../src/i18n';
-import { projects } from '../src/content/generated';
+import { projects, articles } from '../src/content/generated';
 import { filterProjects } from '../src/features/projects/filter';
 import { analyticsConfig, privacyOptOut } from '../src/features/analytics/config';
 import { pathFor, resolveRoute, switchLocale, allRoutes } from '../src/lib/routing';
@@ -32,10 +32,21 @@ describe('route identity and language', () => {
     expect(pathFor('home', 'es')).toBe('/');
     for (const path of allRoutes()) expect(resolveRoute(path).kind).not.toBe('notFound');
   });
-  it('does not expose an empty blog or unknown projects', () => {
-    for (const path of ['/blog', '/en/blog', '/proyectos/unknown', '/en/anything'])
+  it('exposes published articles in both languages and rejects unknown content', () => {
+    expect(articles.length).toBeGreaterThan(0);
+    for (const locale of ['es', 'en'] as const) {
+      expect(resolveRoute(pathFor('blog', locale))).toEqual({ kind: 'blog', locale });
+      for (const article of articles) {
+        const path = pathFor('article', locale, article.slug);
+        expect(allRoutes()).toContain(path);
+        expect(resolveRoute(path)).toEqual({ kind: 'article', locale, slug: article.slug });
+        expect(switchLocale(path, locale === 'es' ? 'en' : 'es')).toBe(
+          pathFor('article', locale === 'es' ? 'en' : 'es', article.slug),
+        );
+      }
+    }
+    for (const path of ['/blog/unknown', '/en/blog/unknown', '/proyectos/unknown', '/en/anything'])
       expect(resolveRoute(path).kind).toBe('notFound');
-    expect(allRoutes().some((path) => path.includes('/blog'))).toBe(false);
   });
 });
 describe('filter behavior', () => {
