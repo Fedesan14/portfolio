@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { ProjectArtwork } from '../../components/Artwork';
 import { pathFor, type Locale } from '../../lib/routing';
 import type { ProjectMeta } from '../../content/schema';
-import { trackEvent } from '../analytics/Analytics';
+import { trackEvent } from '../analytics/client';
 const Card = styled.article`
   min-width: 0;
   a {
@@ -63,7 +63,7 @@ export function ProjectCard({ project, locale }: { project: ProjectMeta; locale:
     <Card>
       <Link
         to={pathFor('project', locale, project.slug)}
-        onClick={() => trackEvent('project-open', project.slug)}
+        onClick={() => trackEvent('project-open', { project: project.slug })}
       >
         <Image>
           {project.images?.[0] ? (

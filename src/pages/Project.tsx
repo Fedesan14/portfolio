@@ -18,6 +18,7 @@ import { getMDX, type PageProps } from '../app/loaders';
 import { pathFor } from '../lib/routing';
 import { ProjectCard } from '../features/projects/ProjectCard';
 import { technologyLabel } from '../i18n/technology';
+import { trackEvent } from '../features/analytics/client';
 const Top = styled(Container)`
   padding-top: 3rem;
 `;
@@ -153,6 +154,12 @@ export default function Project({ locale, slug }: PageProps) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent(
+                    link.kind === 'website' ? 'project-demo-click' : 'project-repository-click',
+                    { project: project.slug },
+                  )
+                }
               >
                 {link.kind === 'website' ? (
                   <Globe size={18} aria-hidden="true" />

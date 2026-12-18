@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Eyebrow, PageTitle, PageTop, Intro } from '../components/ui';
-import { analytics } from '../features/analytics/Analytics';
+import { analytics } from '../features/analytics/client';
 export default function Privacy() {
   const { t } = useTranslation();
   return (

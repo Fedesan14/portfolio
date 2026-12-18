@@ -33,7 +33,8 @@ import { Career } from '../features/career/Career';
 import { ProjectCard } from '../features/projects/ProjectCard';
 import { yearsSince } from '../lib/dates';
 import { pathFor } from '../lib/routing';
-import { trackEvent } from '../features/analytics/Analytics';
+import { trackEvent } from '../features/analytics/client';
+import { useSectionTracking } from '../features/analytics/useSectionTracking';
 import type { PageProps } from '../app/loaders';
 import { technologyLabel } from '../i18n/technology';
 
@@ -339,10 +340,18 @@ const Contact = styled(Section)`
 `;
 const icons = { people: Users, compass: Compass, message: MessageCircle, shield: ShieldCheck };
 export default function Home({ locale }: PageProps) {
+  const heroRef = useSectionTracking('hero');
+  const aboutRef = useSectionTracking('about');
+  const projectsRef = useSectionTracking('projects');
+  const skillsRef = useSectionTracking('skills');
+  const approachRef = useSectionTracking('approach');
+  const educationRef = useSectionTracking('education');
+  const contactRef = useSectionTracking('contact');
+
   const { t } = useTranslation();
   return (
     <>
-      <Hero id="inicio">
+      <Hero id="inicio" ref={heroRef}>
         <Container>
           <HeroGrid>
             <div>
@@ -374,7 +383,7 @@ export default function Home({ locale }: PageProps) {
           </HeroBottom>
         </Container>
       </Hero>
-      <Section id="sobre-mi" $surface>
+      <Section id="sobre-mi" ref={aboutRef} $surface>
         <Container>
           <AboutGrid>
             <Reveal>
@@ -414,7 +423,7 @@ export default function Home({ locale }: PageProps) {
         </Container>
       </Section>
       <Career locale={locale} />
-      <Section id="proyectos">
+      <Section id="proyectos" ref={projectsRef}>
         <Container>
           <SectionHeader>
             <div>
@@ -437,7 +446,7 @@ export default function Home({ locale }: PageProps) {
           </SectionEnd>
         </Container>
       </Section>
-      <Section id="conocimientos">
+      <Section id="conocimientos" ref={skillsRef}>
         <Container>
           <SectionHeader>
             <div>
@@ -486,7 +495,7 @@ export default function Home({ locale }: PageProps) {
           </Security>
         </Container>
       </Section>
-      <Section id="forma-de-trabajar" $surface>
+      <Section id="forma-de-trabajar" ref={approachRef} $surface>
         <Container>
           <SectionHeader>
             <div>
@@ -511,7 +520,7 @@ export default function Home({ locale }: PageProps) {
           </Principles>
         </Container>
       </Section>
-      <Section id="formacion">
+      <Section id="formacion" ref={educationRef}>
         <Container>
           <EducationGrid>
             <div>
@@ -531,7 +540,7 @@ export default function Home({ locale }: PageProps) {
           </EducationGrid>
         </Container>
       </Section>
-      <Contact id="contacto" $surface>
+      <Contact id="contacto" ref={contactRef} $surface>
         <Container>
           <Eyebrow>{t('contactEyebrow')}</Eyebrow>
           <Heading>{t('contactTitle')}</Heading>
@@ -539,7 +548,7 @@ export default function Home({ locale }: PageProps) {
           <Actions className="actions">
             <ExternalButton
               href={`mailto:${professional.gmail}`}
-              onClick={() => trackEvent('gmail-click')}
+              onClick={() => trackEvent('gmail-click', { source: 'contact' })}
             >
               <Mail size={18} aria-hidden="true" />
               {t('gmail')}
@@ -549,7 +558,7 @@ export default function Home({ locale }: PageProps) {
               target="_blank"
               rel="noopener noreferrer"
               $secondary
-              onClick={() => trackEvent('github-click')}
+              onClick={() => trackEvent('github-click', { source: 'contact' })}
             >
               <Github size={18} aria-hidden="true" />
               {t('github')}
@@ -558,7 +567,7 @@ export default function Home({ locale }: PageProps) {
               href={professional.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('linkedin-click')}
+              onClick={() => trackEvent('linkedin-click', { source: 'contact' })}
             >
               <Linkedin size={18} aria-hidden="true" />
               {t('linkedin')}
@@ -569,7 +578,7 @@ export default function Home({ locale }: PageProps) {
               <a
                 href="/cv/Federico-Sanchez-CV.pdf"
                 download
-                onClick={() => trackEvent('cv-download')}
+                onClick={() => trackEvent('cv-download', { language: 'es' })}
               >
                 <FileDown size={16} aria-hidden="true" />
                 {t('downloadCV')}

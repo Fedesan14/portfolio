@@ -1,10 +1,12 @@
 export type AnalyticsConfig = { scriptUrl: string; websiteId: string };
 export function analyticsConfig(env: {
   PROD?: boolean;
+  MODE?: string;
   VITE_UMAMI_SCRIPT_URL?: string;
   VITE_UMAMI_WEBSITE_ID?: string;
 }): AnalyticsConfig | null {
-  if (!env.PROD || !env.VITE_UMAMI_SCRIPT_URL || !env.VITE_UMAMI_WEBSITE_ID) return null;
+  if (!env.PROD || env.MODE === 'test' || !env.VITE_UMAMI_SCRIPT_URL || !env.VITE_UMAMI_WEBSITE_ID)
+    return null;
   try {
     const url = new URL(env.VITE_UMAMI_SCRIPT_URL);
     if (

@@ -7,6 +7,7 @@ import { Container } from '../components/ui';
 import { pathFor, switchLocale, type Locale } from '../lib/routing';
 import { useThemePreference } from '../features/theme/ThemeProvider';
 import { articles } from '../content/generated';
+import { trackEvent } from '../features/analytics/client';
 
 const Bar = styled.header`
   position: sticky;
@@ -238,7 +239,13 @@ export function Header({ locale }: { locale: Locale }) {
               to={switchLocale(location.pathname + location.hash, locale === 'es' ? 'en' : 'es')}
               hrefLang={locale === 'es' ? 'en' : 'es'}
               aria-label={`ES / EN: ${t('language')}`}
-              onClick={() => {
+              onClick={(event) => {
+                if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+                  trackEvent('language-change', {
+                    from: locale,
+                    to: locale === 'es' ? 'en' : 'es',
+                  });
+                }
                 try {
                   localStorage.setItem('fedesan-language', locale === 'es' ? 'en' : 'es');
                 } catch {

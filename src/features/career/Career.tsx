@@ -1,3 +1,4 @@
+import { useSectionTracking } from '../analytics/useSectionTracking';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { ChevronDown } from 'lucide-react';
@@ -155,9 +156,10 @@ const Champions = styled.div`
   }
 `;
 export function Career({ locale }: { locale: Locale }) {
+  const sectionRef = useSectionTracking('experience');
   const { t } = useTranslation();
   return (
-    <Section id="trayectoria">
+    <Section id="trayectoria" ref={sectionRef}>
       <Container>
         <SectionHeader>
           <div>

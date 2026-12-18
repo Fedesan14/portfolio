@@ -81,6 +81,7 @@ describe('privacy and analytics configuration', () => {
   it('stays disabled without both production settings', () => {
     expect(analyticsConfig({ PROD: true })).toBeNull();
     expect(analyticsConfig({ ...valid, PROD: false })).toBeNull();
+    expect(analyticsConfig({ ...valid, MODE: 'test' })).toBeNull();
     expect(analyticsConfig({ ...valid, VITE_UMAMI_WEBSITE_ID: '' })).toBeNull();
     expect(analyticsConfig(valid)?.scriptUrl).toBe(valid.VITE_UMAMI_SCRIPT_URL);
   });

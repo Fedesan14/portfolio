@@ -126,7 +126,7 @@ export const es = {
     'Este sitio guarda tu preferencia de tema e idioma en tu navegador. No tiene formulario, cuentas ni cookies publicitarias.',
   privacyAnalyticsOff: 'Las estadísticas de uso están desactivadas en esta versión.',
   privacyAnalyticsOn:
-    'Esta versión utiliza Umami, alojado de forma independiente, para medir visitas y clics en proyectos, redes y CV. No envía datos de formularios, identificadores personales, parámetros de búsqueda ni fragmentos de URL. Respeta Do Not Track y Global Privacy Control.',
+    'Esta versión utiliza Umami, alojado de forma independiente, para medir visitas, visualizaciones de secciones, aperturas de artículos, clics en proyectos, redes y CV, y cambios manuales de idioma y tema. No envía datos de formularios, identificadores personales, parámetros de búsqueda ni fragmentos de URL. Respeta Do Not Track y Global Privacy Control.',
   privacyControl:
     'Podés borrar las preferencias desde la configuración de tu navegador. No se intenta evitar bloqueadores.',
 } as const;
@@ -258,7 +258,7 @@ export const en: Record<keyof typeof es, string> = {
     'This site stores your theme and language preferences in your browser. It has no forms, accounts or advertising cookies.',
   privacyAnalyticsOff: 'Usage analytics are disabled in this version.',
   privacyAnalyticsOn:
-    'This version uses independently hosted Umami to measure visits and clicks on projects, social links and the CV. It sends no form data, personal identifiers, query strings or URL fragments. It respects Do Not Track and Global Privacy Control.',
+    'This version uses independently hosted Umami to measure visits, section views, article openings, clicks on projects, social links and the CV, and manual language and theme changes. It sends no form data, personal identifiers, query strings or URL fragments. It respects Do Not Track and Global Privacy Control.',
   privacyControl:
     'You can delete preferences through your browser settings. This site does not try to bypass blockers.',
 };

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { trackEvent } from '../analytics/client';
 export type ThemeMode = 'light' | 'dark';
 const Context = createContext<{ toggle: () => void }>({ toggle: () => {} });
 export function preferredTheme(saved: string | null, dark: boolean): ThemeMode {
@@ -25,6 +26,7 @@ export function ThemePreference({ children }: { children: ReactNode }) {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     setManual(true);
+    trackEvent('theme-change', { theme: next });
     try {
       localStorage.setItem('fedesan-theme', next);
     } catch {

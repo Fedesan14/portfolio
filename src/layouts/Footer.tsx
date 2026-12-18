@@ -5,7 +5,7 @@ import { Container } from '../components/ui';
 import { pathFor, type Locale } from '../lib/routing';
 import { buildDate } from '../content/generated';
 import { professional } from '../content/profile';
-import { trackEvent } from '../features/analytics/Analytics';
+import { trackEvent } from '../features/analytics/client';
 const Wrap = styled.footer`
   border-top: 1px solid var(--border);
   padding: 2.5rem 0;
@@ -41,7 +41,7 @@ export function Footer({ locale }: { locale: Locale }) {
             href={professional.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('linkedin-click')}
+            onClick={() => trackEvent('linkedin-click', { source: 'footer' })}
           >
             LinkedIn
           </a>
@@ -49,7 +49,7 @@ export function Footer({ locale }: { locale: Locale }) {
             href={professional.github}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('github-click')}
+            onClick={() => trackEvent('github-click', { source: 'footer' })}
           >
             GitHub
           </a>

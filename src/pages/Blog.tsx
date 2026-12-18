@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { trackEvent, onAnalyticsReady } from '../features/analytics/client';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { articles } from '../content/generated';
@@ -30,6 +32,20 @@ const ArticleProse = styled(Prose)`
 export default function Blog({ locale, slug }: PageProps) {
   const { t } = useTranslation();
   const article = articles.find((item) => item.slug === slug);
+  const opened = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!article) opened.current = undefined;
+    const record = () => {
+      if (
+        article &&
+        opened.current !== article.slug &&
+        trackEvent('article-open', { article: article.slug })
+      )
+        opened.current = article.slug;
+    };
+    record();
+    return onAnalyticsReady(record);
+  }, [article]);
   const Content = article ? getMDX('blog', article.slug, locale) : null;
   return (
     <PageTop style={{ minHeight: '70vh', paddingBottom: '5rem' }}>
