@@ -28,7 +28,7 @@ Seguir el flujo de [aplicaciones con Dockerfile](https://coolify.io/docs/applica
 
 Configurar el dominio `https://fedesan.com`, su registro DNS hacia el destino que administre el propietario y HTTPS mediante Coolify/Traefik. No se incluyen IP ni cambios de DNS en este repositorio. Si se desea aceptar `www`, configurar en el proxy una redirección 301 a `https://fedesan.com`; canonical y sitemap siempre usan ese dominio. Asegurar redirección HTTP→HTTPS y comprobar certificados. HSTS se configura en el proxy tras confirmar HTTPS, sin habilitar preload de manera automática.
 
-Sin analíticas no hacen falta variables. Para activarlas, los dos `VITE_UMAMI_*` de `.env.example` deben definirse como **variables de build / build args** y reconstruir. Dockerfile declara ambos ARG y los expone sólo durante build. Cambiar variables del contenedor ya construido no cambia los archivos estáticos. Todo `VITE_*` es público: jamás usarlo para credenciales.
+Umami está configurado por defecto con `https://analytics.fedesan.com/script.js` y el website ID de `.env.production`. Dockerfile declara los mismos valores en ambos ARG y los expone sólo durante build. Los dos `VITE_UMAMI_*` pueden sobrescribirse como **variables de build / build args**; para desactivar las analíticas, pasar ambos vacíos y reconstruir. Cambiar variables del contenedor ya construido no cambia los archivos estáticos. Todo `VITE_*` es público: jamás usarlo para credenciales.
 
 Conservar el commit y la imagen anterior antes de desplegar. Revisar previews y checklist de publicación. Habilitar despliegues automáticos sólo si el propietario lo decide.
 

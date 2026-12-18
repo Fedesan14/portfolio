@@ -3,8 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-fund --no-audit
 COPY . .
-ARG VITE_UMAMI_SCRIPT_URL=""
-ARG VITE_UMAMI_WEBSITE_ID=""
+ARG VITE_UMAMI_SCRIPT_URL="https://analytics.fedesan.com/script.js"
+ARG VITE_UMAMI_WEBSITE_ID="68442888-8427-44f4-af09-60572b1ca8c7"
 ENV VITE_UMAMI_SCRIPT_URL=$VITE_UMAMI_SCRIPT_URL
 ENV VITE_UMAMI_WEBSITE_ID=$VITE_UMAMI_WEBSITE_ID
 RUN npm run build
